@@ -1,0 +1,52 @@
+import { useEffect } from "react"
+import { useNavigate } from "react-router-dom"
+
+import Navbar from "../components/viewPage/Navbar"
+import Hero from "../components/viewPage/hero"
+import TrustedBy from "../components/viewPage/trustedBy"
+import { BrokerTicker } from "../components/viewPage/brokerTicker"
+import Stats from "../components/viewPage/stats"
+import { FEATURES } from "../constants/features"
+import { BrokerIntegrations } from "../components/viewPage/brokerIntegrations"
+import HowItWorks from "../components/viewPage/howItWorks"
+import { ElevateFutures } from "../components/viewPage/elevateFutures"
+import Pricing from "../components/viewPage/pricing"
+import CTABanner from "../components/viewPage/ctaBanner"
+import Features from "../components/viewPage/featuresComponents"
+import Footer from "../components/viewPage/footer"
+
+import "../styles/animation.css"
+
+export default function ViewPage() {
+    const navigate = useNavigate()
+
+    useEffect(() => {
+        const link = document.createElement("link")
+        link.rel = "stylesheet"
+        link.href =
+            "https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap"
+
+        document.head.appendChild(link)
+    }, [])
+
+    const onEnter = () => {
+        navigate("/demo")
+    }
+
+    return (
+        <div className="bg-[#080600] overflow-x-hidden">
+            <Navbar onEnter={onEnter} />
+            <Hero onEnter={onEnter} />
+            <TrustedBy />
+            <BrokerTicker />
+            <Stats />
+            <Features />
+            <BrokerIntegrations />
+            <HowItWorks />
+            <ElevateFutures />
+            <Pricing onEnter={onEnter} />
+            <CTABanner onEnter={onEnter} />
+            <Footer onEnter={onEnter} />
+        </div>
+    )
+}
